@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Libros de Viajes en Tren</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 450px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .plot-container {
+            width: 100%;
+            height: 500px;
+        }
+        .header-bg {
+            background-color: #FF5733;
+        }
+        .accent-color { color: #FF33A1; }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+        }
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: #3357FF;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        .timeline-container {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+        .timeline-container.left {
+            left: 0;
+        }
+        .timeline-container.right {
+            left: 50%;
+        }
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -17px;
+            background-color: white;
+            border: 4px solid #FF33A1;
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .right::after {
+            left: -16px;
+        }
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: #f0f4f8;
+            position: relative;
+            border-radius: 6px;
+        }
+        @media screen and (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+            .timeline-container {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            .timeline-container.left::after, .timeline-container.right::after {
+                left: 15px;
+            }
+            .timeline-container.right {
+                left: 0%;
+            }
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #FF5733;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            display: none;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="header-bg text-white p-8 text-center shadow-lg">
+        <h1 class="text-4xl md:text-5xl font-bold mb-2">Próxima Parada: La Aventura</h1>
+        <p class="text-xl md:text-2xl">Un Viaje Literario a Bordo de los Trenes Más Famosos</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-center mb-12">
+            <div class="card p-6">
+                <p class="text-6xl font-bold accent-color">150+</p>
+                <h3 class="text-xl font-semibold text-gray-700 mt-2">Años de Historias sobre Rieles</h3>
+            </div>
+            <div class="card p-6">
+                <p class="text-6xl font-bold" style="color: #33FF57;">5+</p>
+                <h3 class="text-xl font-semibold text-gray-700 mt-2">Continentes Explorados</h3>
+            </div>
+            <div class="card p-6">
+                <p class="text-6xl font-bold" style="color: #3357FF;">∞</p>
+                <h3 class="text-xl font-semibold text-gray-700 mt-2">Aventuras Inolvidables</h3>
+            </div>
+        </div>
+
+        <section class="card md:col-span-2">
+            <h2 class="text-3xl font-bold text-center mb-4">Los Titanes de las Vías</h2>
+            <p class="text-center text-gray-600 mb-6 max-w-3xl mx-auto">
+                Ciertos autores han definido la literatura de viajes en tren, convirtiéndose en sinónimos de aventura y misterio sobre rieles. Sus obras no solo nos transportan a lugares lejanos, sino que también exploran la psicología humana en el confinado espacio de un vagón. El siguiente gráfico compara la prominencia de estos gigantes literarios basándose en su recurrencia en listas de lectura y discusiones sobre el género.
+            </p>
+            <div class="chart-container">
+                <canvas id="authorsChart"></canvas>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="text-3xl font-bold text-center mb-4">Un Vagón de Emociones</h2>
+             <p class="text-center text-gray-600 mb-6 max-w-3xl mx-auto">
+                El tren es un microcosmos donde convergen diversos géneros literarios. Desde el suspense de un crimen sin resolver hasta el descubrimiento personal en un largo viaje, los libros de trenes exploran una amplia gama de emociones y narrativas. Este gráfico muestra la distribución de los temas más recurrentes, revelando el misterio como el género rey del ferrocarril.
+            </p>
+            <div class="chart-container">
+                <canvas id="themesChart"></canvas>
+            </div>
+        </section>
+        
+        <section class="card">
+            <h2 class="text-3xl font-bold text-center mb-4">Rutas Literarias Icónicas</h2>
+             <p class="text-center text-gray-600 mb-6 max-w-3xl mx-auto">
+                Algunas rutas de tren han trascendido el simple viaje para convertirse en leyendas literarias. El Orient Express, el Transiberiano o el Expreso de la Patagonia no son solo trayectos, son escenarios de historias inolvidables. Este mapa interactivo sitúa los puntos clave de estas rutas famosas, invitándote a seguir las huellas de personajes legendarios a través de continentes.
+            </p>
+            <div id="mapChart" class="plot-container"></div>
+        </section>
+        
+        <section class="w-full py-8">
+            <h2 class="text-3xl font-bold text-center mb-8">Evolución del Género a Través del Tiempo</h2>
+            <p class="text-center text-gray-600 mb-10 max-w-3xl mx-auto">
+                La literatura de trenes ha evolucionado junto con el propio ferrocarril. Desde las primeras novelas de aventuras de la era victoriana, que celebraban el progreso tecnológico, hasta los thrillers psicológicos modernos que exploran la ansiedad de la vida contemporánea. Esta línea de tiempo destaca algunas obras fundamentales que marcaron un antes y un después en el género.
+            </p>
+            <div class="timeline">
+                <div class="timeline-container left">
+                    <div class="timeline-content">
+                        <h3 class="font-bold text-xl" style="color: #A133FF;">1873</h3>
+                        <p class="font-semibold">"La vuelta al mundo en 80 días" - Jules Verne</p>
+                        <p class="text-sm text-gray-600">Un hito de la literatura de aventuras que consagró al tren como símbolo del progreso y la posibilidad de cruzar continentes.</p>
+                    </div>
+                </div>
+                <div class="timeline-container right">
+                    <div class="timeline-content">
+                        <h3 class="font-bold text-xl" style="color: #A133FF;">1934</h3>
+                        <p class="font-semibold">"Asesinato en el Orient Express" - Agatha Christie</p>
+                        <p class="text-sm text-gray-600">Estableció el paradigma del misterio de "cuarto cerrado" sobre raíles, influyendo en innumerables obras posteriores.</p>
+                    </div>
+                </div>
+                 <div class="timeline-container left">
+                    <div class="timeline-content">
+                        <h3 class="font-bold text-xl" style="color: #A133FF;">1950</h3>
+                        <p class="font-semibold">"Extraños en un tren" - Patricia Highsmith</p>
+                        <p class="text-sm text-gray-600">Introdujo el thriller psicológico en el género, utilizando el encuentro casual en un tren como catalizador de un oscuro pacto.</p>
+                    </div>
+                </div>
+                <div class="timeline-container right">
+                    <div class="timeline-content">
+                        <h3 class="font-bold text-xl" style="color: #A133FF;">1975</h3>
+                        <p class="font-semibold">"El gran bazar del ferrocarril" - Paul Theroux</p>
+                        <p class="text-sm text-gray-600">Redefinió la crónica de viajes moderna, usando un épico viaje en tren por Asia para explorar culturas y paisajes con una mirada incisiva.</p>
+                    </div>
+                </div>
+                <div class="timeline-container left">
+                    <div class="timeline-content">
+                         <h3 class="font-bold text-xl" style="color: #A133FF;">2015</h3>
+                        <p class="font-semibold">"La chica del tren" - Paula Hawkins</p>
+                        <p class="text-sm text-gray-600">Revitalizó el género para el siglo XXI, mostrando cómo el viaje diario en tren puede convertirse en el escenario de una obsesión y un misterio moderno.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seccion de Integración Gemini LLM -->
+        <section class="card lg:col-span-3">
+            <h2 class="text-3xl font-bold text-center mb-4" style="color: #FF5733;">✨ Generador de Compañeros Literarios</h2>
+            <p class="text-center text-gray-600 mb-6 max-w-3xl mx-auto">
+                ¿Buscas tu próxima aventura sobre rieles? Pídele a nuestro curador literario impulsado por la IA una recomendación de un libro de trenes. Describe el **ambiente, género o destino** que deseas explorar.
+            </p>
+
+            <div class="max-w-xl mx-auto p-4 bg-gray-50 rounded-lg shadow-inner">
+                <input type="text" id="llmPrompt" placeholder="Ej: un thriller ambientado en el Transiberiano" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#3357FF] mb-4">
+                <button id="generateBtn" class="w-full bg-[#3357FF] text-white font-bold py-3 rounded-lg hover:bg-[#A133FF] transition duration-300">
+                    Generar Recomendación y ✨ Ilustración de Viaje
+                </button>
+            </div>
+            
+            <div id="loader" class="loader"></div>
+            
+            <div id="llmResult" class="mt-8 p-6 bg-white border-2 border-[#33FF57] rounded-xl shadow-lg hidden">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Columna de la Imagen -->
+                    <div class="md:col-span-1 flex flex-col items-center">
+                        <h3 class="text-xl font-bold mb-3 text-center" style="color: #FF5733;">Ilustración de Viaje</h3>
+                        <div id="imageContainer" class="w-full h-64 md:h-full bg-gray-200 rounded-lg flex items-center justify-center overflow-hidden">
+                            <p class="text-gray-500 text-sm">La imagen aparecerá aquí.</p>
+                        </div>
+                    </div>
+
+                    <!-- Columna del Texto -->
+                    <div class="md:col-span-2">
+                        <p class="text-xs font-semibold uppercase mb-1" style="color: #FF33A1;">Tu Compañero de Lectura</p>
+                        <h2 id="resultTitle" class="text-3xl font-bold" style="color: #3357FF;"></h2>
+                        <p id="resultAuthor" class="text-xl italic text-gray-600 mb-4"></p>
+                        
+                        <h4 class="text-lg font-semibold mt-4" style="color: #A133FF;">Sinopsis:</h4>
+                        <p id="resultSummary" class="text-gray-700"></p>
+
+                        <h4 class="text-lg font-semibold mt-4" style="color: #A133FF;">Cita Clave:</h4>
+                        <p id="resultQuote" class="text-gray-700 italic border-l-4 pl-3 border-[#FF33A1]"></p>
+                        
+                        <h4 class="text-lg font-semibold mt-4" style="color: #A133FF;">Por qué este libro:</h4>
+                        <p id="resultJustification" class="text-gray-700 text-sm mt-1"></p>
+                    </div>
+                </div>
+            </div>
+             <p id="errorMessage" class="text-center text-red-500 mt-4 hidden">Ocurrió un error. Inténtalo de nuevo.</p>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white text-center p-4 mt-8">
+        <p>&copy; 2024 Infografía Literaria. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Configuración de la API Key (Debe ser una cadena vacía)
+        const apiKey = "";
+        
+        // --- Gemini API Configuration ---
+        const TEXT_MODEL_NAME = "gemini-2.5-flash-preview-09-2025";
+        const IMAGE_MODEL_NAME = "imagen-3.0-generate-002"; 
+
+        // JSON Schema para la respuesta estructurada
+        const responseSchema = {
+            type: "OBJECT",
+            properties: {
+                "bookTitle": { "type": "STRING", "description": "Título del libro sugerido." },
+                "author": { "type": "STRING", "description": "Autor del libro sugerido." },
+                "summary": { "type": "STRING", "description": "Un resumen conciso del libro (alrededor de 3 frases)." },
+                "keyQuote": { "type": "STRING", "description": "Una cita memorable del libro o sobre viajes en tren." },
+                "justification": { "type": "STRING", "description": "Justificación de por qué este libro se ajusta a los criterios del usuario (ambiente/género/destino)." }
+            },
+            required: ["bookTitle", "author", "summary", "keyQuote", "justification"]
+        };
+        
+        // Elementos UI
+        const promptInput = document.getElementById('llmPrompt');
+        const generateButton = document.getElementById('generateBtn');
+        const loader = document.getElementById('loader');
+        const resultDiv = document.getElementById('llmResult');
+        const errorDiv = document.getElementById('errorMessage');
+        const imageContainer = document.getElementById('imageContainer');
+        
+        // Función de utilidad para Reintentos con Retroceso Exponencial
+        const fetchWithRetry = async (url, options, retries = 3) => {
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status === 429 && i < retries - 1) {
+                        const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        continue;
+                    }
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response;
+                } catch (error) {
+                    if (i === retries - 1) throw error;
+                    const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                }
+            }
+        };
+
+        // --- Generación de Texto (Recomendación de Libro) ---
+        const generateBookRecommendation = async (prompt) => {
+            const systemPrompt = "Actúa como un curador literario experto en libros de viajes en tren. Tu tarea es recomendar un libro de viajes en tren (ficción o no ficción) que se ajuste al ambiente, género o destino solicitado por el usuario. La respuesta debe ser únicamente un objeto JSON que siga el esquema proporcionado. Asegúrate de que el contenido sea conciso, preciso y esté basado en información real. Utiliza Google Search para asegurar que la recomendación esté fundamentada.";
+            
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${TEXT_MODEL_NAME}:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: `Recomiéndame un libro de viajes en tren sobre el siguiente tema: ${prompt}` }] }],
+                tools: [{ "google_search": {} }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: responseSchema
+                }
+            };
+
+            const options = {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            };
+
+            const response = await fetchWithRetry(apiUrl, options);
+            const result = await response.json();
+            
+            const candidate = result.candidates?.[0];
+            if (candidate && candidate.content?.parts?.[0]?.text) {
+                const jsonText = candidate.content.parts[0].text;
+                return JSON.parse(jsonText);
+            } else {
+                throw new Error("Respuesta de la API de texto no válida.");
+            }
+        };
+
+        // --- Generación de Imagen (Ilustración de Portada) ---
+        const generateBookImage = async (bookTitle, author) => {
+            const imagePrompt = `Portada de libro de viaje en tren, moderno y estilizado, que capture la esencia de "${bookTitle}" por ${author}. Estilo ilustración digital, colores vibrantes.`;
+            
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${IMAGE_MODEL_NAME}:predict?key=${apiKey}`;
+
+            const payload = {
+                instances: { prompt: imagePrompt },
+                parameters: { "sampleCount": 1 }
+            };
+
+            const options = {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            };
+
+            const response = await fetchWithRetry(apiUrl, options);
+            const result = await response.json();
+
+            if (result.predictions && result.predictions.length > 0 && result.predictions[0].bytesBase64Encoded) {
+                return `data:image/png;base64,${result.predictions[0].bytesBase64Encoded}`;
+            } else {
+                throw new Error("Respuesta de la API de imagen no válida.");
+            }
+        };
+
+        // --- Manejador Principal ---
+        generateButton.addEventListener('click', async () => {
+            const prompt = promptInput.value.trim();
+            if (!prompt) return;
+
+            // 1. Mostrar estado de carga y ocultar resultados anteriores
+            generateButton.disabled = true;
+            loader.style.display = 'block';
+            resultDiv.classList.add('hidden');
+            errorDiv.classList.add('hidden');
+            imageContainer.innerHTML = '<p class="text-gray-500 text-sm p-4">Generando ilustración...</p>';
+
+            try {
+                // 2. Generar recomendación de libro (Texto LLM)
+                const bookData = await generateBookRecommendation(prompt);
+
+                // 3. Mostrar datos del libro
+                document.getElementById('resultTitle').textContent = bookData.bookTitle;
+                document.getElementById('resultAuthor').textContent = `Por ${bookData.author}`;
+                document.getElementById('resultSummary').textContent = bookData.summary;
+                document.getElementById('resultQuote').textContent = bookData.keyQuote;
+                document.getElementById('resultJustification').textContent = bookData.justification;
+
+                // 4. Generar imagen (Imagen LLM)
+                const imageUrl = await generateBookImage(bookData.bookTitle, bookData.author);
+                
+                // 5. Mostrar imagen
+                imageContainer.innerHTML = `<img src="${imageUrl}" alt="Ilustración de portada para ${bookData.bookTitle}" class="w-full h-full object-cover rounded-lg"/>`;
+                
+                // 6. Finalizar
+                resultDiv.classList.remove('hidden');
+
+            } catch (error) {
+                console.error("Error al procesar la solicitud:", error);
+                errorDiv.style.display = 'block';
+                errorDiv.textContent = `Ocurrió un error: ${error.message}. Inténtalo de nuevo.`;
+                resultDiv.classList.add('hidden');
+            } finally {
+                loader.style.display = 'none';
+                generateButton.disabled = false;
+            }
+        });
+
+        // Código de Inicialización de Gráficos (Existente)
+        const wrapLabel = (label) => {
+            const maxLength = 16;
+            if (label.length <= maxLength) return label;
+            
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+
+            words.forEach(word => {
+                if ((currentLine + word).length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        };
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+
+        const chartColors = ['#FF5733', '#33FF57', '#3357FF', '#FF33A1', '#A133FF', '#FFC300'];
+
+        const authorsData = {
+            labels: ['Paul Theroux', 'Agatha Christie', 'Patricia Highsmith', 'Jules Verne', 'Antonio Orejudo', 'Émile Zola'].map(wrapLabel),
+            datasets: [{
+                label: 'Menciones en Listas de Lectura',
+                data: [18, 15, 12, 10, 8, 6],
+                backgroundColor: chartColors,
+                borderColor: '#ffffff',
+                borderWidth: 2
+            }]
+        };
+
+        new Chart(document.getElementById('authorsChart'), {
+            type: 'bar',
+            data: authorsData,
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    },
+                    y: {
+                        grid: {
+                            color: '#e0e0e0'
+                        }
+                    }
+                }
+            }
+        });
+
+        const themesData = {
+            labels: ['Misterio y Crimen', 'Aventura y Exploración', ['Thriller', 'Psicológico'], 'Drama y Romance', 'Crónica de Viajes'].map(wrapLabel),
+            datasets: [{
+                label: 'Distribución de Géneros',
+                data: [40, 25, 15, 10, 10],
+                backgroundColor: chartColors,
+                hoverOffset: 4
+            }]
+        };
+
+        new Chart(document.getElementById('themesChart'), {
+            type: 'doughnut',
+            data: themesData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                }
+            }
+        });
+        
+        const routes = [
+            { name: 'Orient Express', lons: [0.1278, 4.8952, 16.3738, 28.9784], lats: [51.5074, 52.3702, 48.2082, 41.0082], color: '#FF5733', text: 'París a Estambul: Lujo y Misterio' },
+            { name: 'Trans-Siberian', lons: [37.6173, 92.7923, 131.8853], lats: [55.7558, 56.0153, 43.1332], color: '#33FF57', text: 'Moscú a Vladivostok: La Gran Aventura Rusa' },
+            { name: 'El Viejo Expreso de la Patagonia', lons: [-71.3239], lats: [-42.909], color: '#3357FF', text: 'Esquel, Argentina: El Fin del Mundo sobre Rieles' },
+            { name: 'El Chepe', lons: [-107.4333, -109.0667], lats: [27.3167, 25.8667], color: '#FF33A1', text: 'Chihuahua al Pacífico: Barrancas del Cobre' },
+             { name: 'Rovos Rail', lons: [28.1882, 18.4241], lats: [-25.7461, -33.9249], color: '#A133FF', text: 'Pretoria a Ciudad del Cabo: Lujo Africano' }
+        ];
+
+        const mapData = routes.map(route => ({
+            type: 'scattergeo',
+            mode: 'lines+markers',
+            lon: route.lons,
+            lat: route.lats,
+            text: Array(route.lons.length).fill(route.name),
+            hoverinfo: 'text',
+            marker: {
+                color: route.color,
+                size: 8,
+            },
+            line: {
+                color: route.color,
+                width: 3
+            },
+            name: route.text
+        }));
+
+        const layout = {
+            title: 'Rutas Ferroviarias en la Literatura Mundial',
+            showlegend: true,
+            legend: {
+                x: 0.5,
+                xanchor: 'center',
+                y: -0.15,
+                orientation: 'h'
+            },
+            geo: {
+                projection: {
+                    type: 'natural earth'
+                },
+                showland: true,
+                landcolor: 'rgb(243, 243, 243)',
+                countrycolor: 'rgb(204, 204, 204)',
+                bgcolor: 'rgba(255, 255, 255, 0)',
+            },
+            margin: { l: 20, r: 20, t: 40, b: 20 },
+            paper_bgcolor: 'rgba(255, 255, 255, 0)',
+            plot_bgcolor: 'rgba(255, 255, 255, 0)',
+        };
+
+        Plotly.newPlot('mapChart', mapData, layout, {responsive: true});
+    </script>
+</body>
+</html>
